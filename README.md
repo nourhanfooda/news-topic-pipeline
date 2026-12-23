@@ -2,6 +2,8 @@
 
 End-to-end NLP system for news article categorization and entity extraction.
 
+An independent project (2026) that I designed and built on my own.
+
 ---
 
 ## What it does
