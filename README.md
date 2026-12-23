@@ -220,6 +220,8 @@ Airflow (@hourly)
 
 **ShortCircuitOperator** — the first Airflow task does a quick DB count and short-circuits if there's nothing to process. This means BERTopic and spaCy (heavy models) are never loaded on empty runs.
 
+**Confidence threshold (0.30):** at inference, an article whose top topic probability is below 0.30 is labelled General News instead of being forced into a specific topic. The value is read from `model_params.json`.
+
 **SQLite for Airflow metadata** — Airflow's internal tables (dag_run, task_instance, etc.) are kept in a separate SQLite file, not in the pipeline's PostgreSQL database. The pgAdmin view stays clean and only shows `articles` and `results`.
 
 ---
@@ -235,7 +237,6 @@ Airflow (@hourly)
 | Broad categories | 11 |
 | CV coherence score | 0.5158 |
 | Topic diversity | 0.6704 |
-| Noise rate (articles unclassified) | 0.0% |
 | Smallest topic | 52 articles |
 | Median topic size | 244 articles |
 | Largest topic | 2,231 articles |
